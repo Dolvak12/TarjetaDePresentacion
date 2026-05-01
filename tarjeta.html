@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tecñaño Solutions | Automatización, Agentes IA y Sistemas a Medida</title>
+    <meta name="description" content="Automatizamos tu negocio con agentes IA, asistentes de voz inteligentes y sistemas a medida. Ingeniería de sistemas en Ecuador.">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --azul-oscuro: #0B1F3A;
+            --azul-medio: #123A5A;
+            --azul-profundo: #061429;
+            --naranja: #F97316;
+            --naranja-suave: #FB923C;
+            --amarillo: #FACC15;
+            --blanco: #FFFFFF;
+            --gris-claro: #D1D5DB;
+            --gris-medio: #9CA3AF;
+            --verde: #22C55E;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { height: 100%; overflow-x: hidden; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            background: var(--azul-profundo);
+            padding: 40px 20px;
+            color: var(--blanco);
+            -webkit-font-smoothing: antialiased;
+            position: relative;
+        }
+
+        /* ===== FONDO ANIMADO ===== */
+        .bg-animado {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            overflow: hidden;
+            background: var(--azul-profundo);
+        }
+
+        /* Aurora / mesh gradient animado */
+        .aurora {
+            position: absolute;
+            inset: -50%;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(249, 115, 22, 0.35) 0%, transparent 35%),
+                radial-gradient(circle at 75% 70%, rgba(250, 204, 21, 0.25) 0%, transparent 35%),
+                radial-gradient(circle at 50% 50%, rgba(18, 58, 90, 0.6) 0%, transparent 50%),
+                radial-gradient(circle at 90% 20%, rgba(251, 146, 60, 0.2) 0%, transparent 30%);
+            filter: blur(60px);
+            animation: auroraMove 18s ease-in-out infinite;
+        }
+
+        @keyframes auroraMove {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            33% { transform: rotate(120deg) scale(1.1); }
+            66% { transform: rotate(240deg) scale(0.95); }
+        }
+
+        /* Grid neón */
+        .grid-neon {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(249, 115, 22, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(249, 115, 22, 0.06) 1px, transparent 1px);
+            background-size: 50px 50px;
+            mask-image: radial-gradient(circle at center, black 30%, transparent 80%);
+            -webkit-mask-image: radial-gradient(circle at center, black 30%, transparent 80%);
+            animation: gridShift 25s linear infinite;
+        }
+
+        @keyframes gridShift {
+            from { background-position: 0 0; }
+            to { background-position: 50px 50px; }
+        }
+
+        /* Partículas */
+        .particulas {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .particula {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--amarillo);
+            opacity: 0;
+            animation: floatUp linear infinite;
+            box-shadow: 0 0 8px var(--amarillo);
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) translateX(0) scale(0); opacity: 0; }
+            10% { opacity: 0.8; transform: translateY(85vh) translateX(10px) scale(1); }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) translateX(-30px) scale(0.5); opacity: 0; }
+        }
+
+        /* Spotlight que sigue al mouse */
+        .spotlight {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(249, 115, 22, 0.18) 0%, transparent 60%);
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: -2;
+            transition: opacity 0.3s ease;
+            mix-blend-mode: screen;
+        }
+
+        /* ===== TARJETA ===== */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
+            50% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.9; }
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) skewX(-15deg); }
+            100% { transform: translateX(200%) skewX(-15deg); }
+        }
+
+        @keyframes borderFlow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        .tarjeta-wrap {
+            position: relative;
+            max-width: 470px;
+            width: 100%;
+            animation: fadeUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+            perspective: 1500px;
+        }
+
+        /* Glow neón detrás de la tarjeta */
+        .tarjeta-wrap::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(120deg, var(--naranja), var(--amarillo), var(--naranja-suave), var(--naranja));
+            background-size: 200% 100%;
+            border-radius: 26px;
+            filter: blur(20px);
+            opacity: 0.5;
+            z-index: -1;
+            animation: borderFlow 6s linear infinite, glowPulse 3s ease-in-out infinite;
+        }
+
+        .tarjeta {
+            position: relative;
+            background: linear-gradient(160deg, rgba(18, 58, 90, 0.85) 0%, rgba(11, 31, 58, 0.95) 100%);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-radius: 24px;
+            box-shadow:
+                0 30px 80px rgba(0, 0, 0, 0.6),
+                0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: transform 0.15s ease-out;
+        }
+
+        /* Borde animado */
+        .tarjeta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            padding: 1.5px;
+            border-radius: 24px;
+            background: linear-gradient(120deg,
+                transparent 0%,
+                rgba(249, 115, 22, 0.6) 25%,
+                rgba(250, 204, 21, 0.8) 50%,
+                rgba(249, 115, 22, 0.6) 75%,
+                transparent 100%);
+            background-size: 200% 100%;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: borderFlow 4s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Shimmer sweep */
+        .tarjeta::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+            animation: shimmer 5s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .tarjeta-inner {
+            position: relative;
+            z-index: 3;
+        }
+
+        .barra-acento {
+            height: 4px;
+            background: linear-gradient(90deg, var(--naranja), var(--amarillo), var(--naranja-suave), var(--amarillo), var(--naranja));
+            background-size: 200% 100%;
+            animation: borderFlow 3s linear infinite;
+        }
+
+        .header {
+            position: relative;
+            padding: 30px 32px 0;
+            text-align: center;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 220px;
+            height: 220px;
+            background: radial-gradient(circle, rgba(249, 115, 22, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: glowPulse 4s ease-in-out infinite;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -60px;
+            left: -40px;
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle, rgba(250, 204, 21, 0.18) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: glowPulse 5s ease-in-out infinite reverse;
+        }
+
+        .badge-disponible {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(34, 197, 94, 0.12);
+            border: 1px solid rgba(34, 197, 94, 0.35);
+            color: var(--verde);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            position: relative;
+        }
+
+        .badge-disponible .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--verde);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .logo-wrap {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+
+        .logo-halo {
+            position: absolute;
+            inset: -12px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, var(--naranja), var(--amarillo), var(--naranja-suave), var(--naranja));
+            animation: rotate 8s linear infinite;
+            filter: blur(8px);
+            opacity: 0.7;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .logo {
+            position: relative;
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: var(--blanco);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow:
+                0 12px 30px rgba(249, 115, 22, 0.4),
+                0 0 0 4px var(--azul-profundo),
+                0 0 0 6px rgba(249, 115, 22, 0.6);
+            overflow: hidden;
+            transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .logo:hover { transform: scale(1.05) rotate(-3deg); }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 8px;
+        }
+
+        .nombre {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 32px;
+            color: var(--blanco);
+            margin-bottom: 6px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .nombre .destacado {
+            background: linear-gradient(135deg, var(--naranja) 0%, var(--amarillo) 50%, var(--naranja-suave) 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: borderFlow 4s linear infinite;
+        }
+
+        .profesion {
+            font-size: 12px;
+            color: var(--amarillo);
+            margin-bottom: 16px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .descripcion {
+            color: var(--gris-claro);
+            font-size: 14.5px;
+            line-height: 1.65;
+            margin-bottom: 22px;
+            max-width: 380px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .descripcion strong {
+            color: var(--blanco);
+            font-weight: 600;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            padding: 14px;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            margin-bottom: 24px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat .num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--naranja), var(--amarillo));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+        }
+
+        .stat .lbl {
+            font-size: 10px;
+            color: var(--gris-medio);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        /* ===== MARQUEE DE TAGS ===== */
+        .marquee {
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 24px;
+            padding: 8px 0;
+            mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+            -webkit-mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+        }
+
+        .marquee-track {
+            display: flex;
+            gap: 8px;
+            width: max-content;
+            animation: marqueeMove 28s linear infinite;
+        }
+
+        @keyframes marqueeMove {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        .tag {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(249, 115, 22, 0.1);
+            color: var(--naranja-suave);
+            border: 1px solid rgba(249, 115, 22, 0.25);
+            white-space: nowrap;
+            letter-spacing: 0.4px;
+        }
+
+        /* ===== BENTO GRID ===== */
+        .bento {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .bento-hero {
+            grid-column: span 2;
+            position: relative;
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.18) 0%, rgba(250, 204, 21, 0.08) 100%);
+            border: 1px solid rgba(249, 115, 22, 0.35);
+            border-radius: 14px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .bento-hero:hover {
+            transform: translateY(-3px);
+            border-color: rgba(249, 115, 22, 0.6);
+            box-shadow: 0 14px 30px rgba(249, 115, 22, 0.25);
+        }
+
+        .bento-glow {
+            position: absolute;
+            top: 50%;
+            right: -40px;
+            width: 160px;
+            height: 160px;
+            background: radial-gradient(circle, rgba(250, 204, 21, 0.4), transparent 70%);
+            transform: translateY(-50%);
+            filter: blur(20px);
+            animation: glowPulse 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .bento-icon-big {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--naranja), var(--amarillo));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--azul-profundo);
+            flex-shrink: 0;
+            box-shadow: 0 8px 18px rgba(249, 115, 22, 0.4);
+            position: relative;
+            z-index: 1;
+        }
+
+        .bento-text { position: relative; z-index: 1; }
+
+        .bento-text h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--blanco);
+            margin-bottom: 2px;
+        }
+
+        .bento-text p {
+            font-size: 12px;
+            color: var(--gris-claro);
+            line-height: 1.4;
+        }
+
+        .body { padding: 0 32px 28px; }
+
+        .seccion-titulo {
+            font-size: 11px;
+            color: var(--gris-medio);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .seccion-titulo::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.12), transparent);
+        }
+
+        .servicios {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .servicio {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .servicio::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.15), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .servicio:hover {
+            border-color: rgba(249, 115, 22, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(249, 115, 22, 0.15);
+        }
+
+        .servicio:hover::before { opacity: 1; }
+
+        .servicio-icon {
+            width: 34px;
+            height: 34px;
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.25), rgba(250, 204, 21, 0.15));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--naranja);
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .servicio-text {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--blanco);
+            line-height: 1.3;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contacto { display: flex; flex-direction: column; gap: 4px; margin-bottom: 22px; }
+
+        .contacto-item {
+            display: flex;
+            align-items: center;
+            padding: 11px 12px;
+            color: var(--gris-claro);
+            font-size: 14px;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contacto-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--naranja), var(--amarillo));
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .contacto-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateX(4px);
+        }
+
+        .contacto-item:hover::before { transform: scaleY(1); }
+
+        .contacto-item .icono {
+            width: 38px;
+            height: 38px;
+            background: rgba(249, 115, 22, 0.12);
+            border: 1px solid rgba(249, 115, 22, 0.25);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--naranja);
+            margin-right: 14px;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .contacto-item:hover .icono {
+            background: var(--naranja);
+            color: var(--azul-profundo);
+            transform: rotate(-8deg) scale(1.1);
+            box-shadow: 0 6px 16px rgba(249, 115, 22, 0.4);
+        }
+
+        .contacto-item .label {
+            font-size: 10px;
+            color: var(--gris-medio);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 2px;
+            font-weight: 500;
+        }
+
+        .contacto-item .valor {
+            font-size: 14px;
+            color: var(--blanco);
+            font-weight: 500;
+            word-break: break-word;
+        }
+
+        .contacto-item .texto { display: flex; flex-direction: column; min-width: 0; }
+
+        .qr-section {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 22px;
+            transition: all 0.3s ease;
+        }
+
+        .qr-section:hover {
+            border-color: rgba(249, 115, 22, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .qr-img {
+            width: 92px;
+            height: 92px;
+            background: var(--blanco);
+            border-radius: 10px;
+            padding: 6px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .qr-img img { width: 100%; height: 100%; display: block; }
+
+        .qr-text { flex: 1; }
+
+        .qr-text h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 15px;
+            color: var(--blanco);
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .qr-text p {
+            font-size: 12px;
+            color: var(--gris-medio);
+            line-height: 1.4;
+        }
+
+        .acciones { display: flex; gap: 8px; flex-wrap: wrap; }
+
+        .btn {
+            flex: 1;
+            min-width: calc(50% - 4px);
+            padding: 13px 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+            letter-spacing: 0.3px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .btn:hover::before { left: 100%; }
+
+        .btn-primario {
+            background: linear-gradient(135deg, var(--naranja) 0%, #EA580C 100%);
+            color: var(--blanco);
+            box-shadow: 0 8px 20px rgba(249, 115, 22, 0.4);
+        }
+
+        .btn-primario:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 30px rgba(249, 115, 22, 0.55);
+        }
+
+        .btn-wa {
+            background: #25D366;
+            color: var(--blanco);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35);
+        }
+
+        .btn-wa:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 30px rgba(37, 211, 102, 0.5);
+        }
+
+        .btn-secundario {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--blanco);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            flex: 1 1 100%;
+        }
+
+        .btn-secundario:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(249, 115, 22, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .redes {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 22px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .red-social {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gris-claro);
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .red-social:hover {
+            background: linear-gradient(135deg, var(--naranja) 0%, var(--amarillo) 100%);
+            color: var(--azul-profundo);
+            transform: translateY(-4px) rotate(-5deg);
+            border-color: transparent;
+            box-shadow: 0 10px 22px rgba(249, 115, 22, 0.45);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 14px 32px 18px;
+            font-size: 10px;
+            color: var(--gris-medio);
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            background: rgba(0, 0, 0, 0.3);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer span {
+            background: linear-gradient(135deg, var(--naranja), var(--amarillo));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        .footer .powered {
+            display: block;
+            margin-top: 4px;
+            font-size: 9px;
+            color: rgba(156, 163, 175, 0.7);
+            letter-spacing: 0.8px;
+        }
+
+        .fab-share {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--naranja) 0%, var(--amarillo) 100%);
+            color: var(--azul-profundo);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 12px 30px rgba(249, 115, 22, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            z-index: 100;
+            animation: floatFab 3s ease-in-out infinite;
+        }
+
+        @keyframes floatFab {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .fab-share:hover { transform: scale(1.15) rotate(-12deg); }
+
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--azul-profundo);
+            border: 1px solid var(--naranja);
+            color: var(--blanco);
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 500;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 200;
+            box-shadow: 0 10px 30px rgba(249, 115, 22, 0.3);
+        }
+
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        @media (max-width: 480px) {
+            .nombre { font-size: 26px; }
+            .header, .body { padding-left: 22px; padding-right: 22px; }
+            .servicios, .bento { grid-template-columns: 1fr; }
+            .bento-hero { grid-column: span 1; }
+            .qr-img { width: 80px; height: 80px; }
+            .stats { gap: 4px; }
+            .stat .num { font-size: 19px; }
+            .logo { width: 110px; height: 110px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+        }
+    </style>
+</head>
+<body>
+    <!-- FONDO ANIMADO -->
+    <div class="bg-animado">
+        <div class="aurora"></div>
+        <div class="grid-neon"></div>
+        <div class="particulas" id="particulas"></div>
+    </div>
+    <div class="spotlight" id="spotlight"></div>
+
+    <div class="tarjeta-wrap" id="tarjetaWrap">
+        <article class="tarjeta" id="tarjeta">
+            <div class="tarjeta-inner">
+                <div class="barra-acento"></div>
+
+                <header class="header">
+                    <div class="badge-disponible">
+                        <span class="dot"></span>
+                        Disponible para nuevos proyectos
+                    </div>
+                    <div class="logo-wrap">
+                        <div class="logo-halo"></div>
+                        <div class="logo">
+                            <img src="logo.png" alt="Tecñaño Solutions">
+                        </div>
+                    </div>
+                    <h1 class="nombre">Tecñaño <span class="destacado">Solutions</span></h1>
+                    <p class="profesion">Automatización · Agentes IA · Sistemas a Medida</p>
+                    <p class="descripcion">
+                        Convertimos tu negocio en una máquina autónoma. Diseñamos <strong>agentes de IA, asistentes de voz inteligentes y sistemas a medida</strong> que trabajan por ti las 24 horas.
+                    </p>
+
+                    <div class="stats">
+                        <div class="stat"><div class="num">+50</div><div class="lbl">Automatizaciones</div></div>
+                        <div class="stat"><div class="num">+30</div><div class="lbl">Clientes</div></div>
+                        <div class="stat"><div class="num">24/7</div><div class="lbl">Agentes IA</div></div>
+                    </div>
+
+                    <div class="marquee">
+                        <div class="marquee-track">
+                            <span class="tag">Agentes IA</span>
+                            <span class="tag">Voz IA</span>
+                            <span class="tag">Workflows</span>
+                            <span class="tag">Chatbots</span>
+                            <span class="tag">CRM</span>
+                            <span class="tag">Integraciones</span>
+                            <span class="tag">APIs</span>
+                            <span class="tag">Dashboards</span>
+                            <span class="tag">Web a medida</span>
+                            <span class="tag">Agentes IA</span>
+                            <span class="tag">Voz IA</span>
+                            <span class="tag">Workflows</span>
+                            <span class="tag">Chatbots</span>
+                            <span class="tag">CRM</span>
+                            <span class="tag">Integraciones</span>
+                            <span class="tag">APIs</span>
+                            <span class="tag">Dashboards</span>
+                            <span class="tag">Web a medida</span>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="body">
+                    <div class="seccion-titulo">Lo que hacemos</div>
+                    <div class="bento">
+                        <div class="bento-card bento-hero">
+                            <div class="bento-icon-big">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="14" width="6" height="6" rx="1"/><rect x="16" y="14" width="6" height="6" rx="1"/><path d="M12 8v3M5 14v-1a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"/></svg>
+                            </div>
+                            <div class="bento-text">
+                                <h4>Agentes IA</h4>
+                                <p>Asistentes que responden, deciden y ejecutan tareas por ti.</p>
+                            </div>
+                            <div class="bento-glow"></div>
+                        </div>
+                        <div class="servicio">
+                            <div class="servicio-icon">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                            </div>
+                            <div class="servicio-text">Asistentes<br>de voz IA</div>
+                        </div>
+                        <div class="servicio">
+                            <div class="servicio-icon">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                            </div>
+                            <div class="servicio-text">Automatización<br>de flujos</div>
+                        </div>
+                        <div class="servicio">
+                            <div class="servicio-icon">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                            </div>
+                            <div class="servicio-text">Sistemas<br>a medida</div>
+                        </div>
+                        <div class="servicio">
+                            <div class="servicio-icon">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                            </div>
+                            <div class="servicio-text">Integraciones<br>entre apps</div>
+                        </div>
+                    </div>
+
+                    <div class="seccion-titulo">Contacto</div>
+                    <div class="contacto">
+                        <a class="contacto-item" href="mailto:tecnanosolution@gmail.com">
+                            <div class="icono"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+                            <div class="texto"><span class="label">Correo</span><span class="valor">tecñañoSolution@gmail.com</span></div>
+                        </a>
+                        <a class="contacto-item" href="tel:+593981638097">
+                            <div class="icono"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+                            <div class="texto"><span class="label">Teléfono</span><span class="valor">+593 98 163 8097</span></div>
+                        </a>
+                        <a class="contacto-item" href="https://tecnanosolutions.com" target="_blank" rel="noopener">
+                            <div class="icono"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+                            <div class="texto"><span class="label">Sitio web</span><span class="valor">tecñañosolutions.com</span></div>
+                        </a>
+                        <div class="contacto-item">
+                            <div class="icono"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                            <div class="texto"><span class="label">Ubicación</span><span class="valor">Quito, Ecuador · Cobertura nacional</span></div>
+                        </div>
+                    </div>
+
+                    <div class="seccion-titulo">Compartir</div>
+                    <div class="qr-section">
+                        <div class="qr-img">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https%3A%2F%2Ftecnanosolutions.com&color=0B1F3A&bgcolor=FFFFFF" alt="QR Tecñaño Solutions">
+                        </div>
+                        <div class="qr-text">
+                            <h4>Escanea y conecta</h4>
+                            <p>Apunta la cámara de tu celular al QR para visitar el sitio y agendar tu automatización.</p>
+                        </div>
+                    </div>
+
+                    <div class="acciones">
+                        <a href="https://wa.me/593981638097?text=Hola%20Tecñaño%20Solutions,%20quiero%20automatizar%20mi%20negocio" class="btn btn-wa" target="_blank" rel="noopener">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413"/></svg>
+                            WhatsApp
+                        </a>
+                        <button class="btn btn-primario" onclick="descargarVCard()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            Guardar contacto
+                        </button>
+                        <button class="btn btn-secundario" onclick="compartirTarjeta()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                            Compartir tarjeta
+                        </button>
+                    </div>
+
+                    <div class="redes">
+                        <a href="#" class="red-social" title="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.063 2.063 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                        <a href="#" class="red-social" title="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+                        <a href="#" class="red-social" title="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+                        <a href="#" class="red-social" title="GitHub"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+                        <a href="#" class="red-social" title="X / Twitter"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                    </div>
+                </div>
+
+                <footer class="footer">
+                    © 2026 · <span>Tecñaño Solutions</span> · Innovación con IA
+                    <span class="powered">Powered by Austro Network Media</span>
+                </footer>
+            </div>
+        </article>
+    </div>
+
+    <button class="fab-share" onclick="compartirTarjeta()" title="Compartir">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+    </button>
+
+    <div class="toast" id="toast">Enlace copiado al portapapeles</div>
+
+    <script>
+        // === PARTÍCULAS FLOTANTES ===
+        const cont = document.getElementById('particulas');
+        for (let i = 0; i < 25; i++) {
+            const p = document.createElement('div');
+            p.className = 'particula';
+            const size = Math.random() * 4 + 2;
+            p.style.width = size + 'px';
+            p.style.height = size + 'px';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.animationDuration = (Math.random() * 15 + 10) + 's';
+            p.style.animationDelay = Math.random() * 15 + 's';
+            p.style.background = Math.random() > 0.5 ? '#FACC15' : '#F97316';
+            p.style.boxShadow = `0 0 ${size * 3}px ${p.style.background}`;
+            cont.appendChild(p);
+        }
+
+        // === SPOTLIGHT QUE SIGUE AL MOUSE ===
+        const spot = document.getElementById('spotlight');
+        let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+        let cx = mx, cy = my;
+        document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+        function animateSpot() {
+            cx += (mx - cx) * 0.08;
+            cy += (my - cy) * 0.08;
+            spot.style.left = cx + 'px';
+            spot.style.top = cy + 'px';
+            requestAnimationFrame(animateSpot);
+        }
+        animateSpot();
+
+        // === TILT 3D EN LA TARJETA ===
+        const wrap = document.getElementById('tarjetaWrap');
+        const tarjeta = document.getElementById('tarjeta');
+        wrap.addEventListener('mousemove', e => {
+            const r = wrap.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width - 0.5;
+            const y = (e.clientY - r.top) / r.height - 0.5;
+            tarjeta.style.transform = `rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
+        });
+        wrap.addEventListener('mouseleave', () => {
+            tarjeta.style.transform = 'rotateY(0deg) rotateX(0deg)';
+        });
+
+        // === VCARD ===
+        function descargarVCard() {
+            const vcard = `BEGIN:VCARD
+VERSION:3.0
+FN:Tecñaño Solutions
+ORG:Tecñaño Solutions
+TITLE:Automatización · Agentes IA · Sistemas a Medida
+TEL;TYPE=CELL:+593981638097
+EMAIL:tecnanosolution@gmail.com
+URL:https://tecnanosolutions.com
+ADR;TYPE=WORK:;;Quito;;;;Ecuador
+NOTE:Diseñamos agentes de IA, asistentes de voz y sistemas a medida que automatizan tu negocio 24/7.
+END:VCARD`;
+            const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'TecnanoSolutions.vcf';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            mostrarToast('✓ Contacto descargado');
+        }
+
+        async function compartirTarjeta() {
+            const datos = {
+                title: 'Tecñaño Solutions',
+                text: 'Automatización, agentes IA y sistemas a medida — Tecñaño Solutions',
+                url: window.location.href
+            };
+            try {
+                if (navigator.share) await navigator.share(datos);
+                else {
+                    await navigator.clipboard.writeText(datos.url);
+                    mostrarToast('✓ Enlace copiado');
+                }
+            } catch (err) {}
+        }
+
+        function mostrarToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2200);
+        }
+    </script>
+</body>
+</html>
